@@ -1,0 +1,17 @@
+# https://colab.research.google.com/drive/1pOkQ5tAbl73Sl8CY9dWIhFDrntcD4vEL?usp=sharing
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df=pd.read_csv('titanic_data_updated.csv')
+print(df)
+
+#pie chart show
+plt.pie(df['Survived'].value_counts(),labels=df['Survived'].unique(),autopct="%1.1f%%")
+plt.show()
+
+#kdeplot
+sns.kdeplot(df['Age'])
+sns.kdeplot(df['Fare'])
