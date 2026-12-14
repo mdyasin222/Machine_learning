@@ -1,0 +1,13 @@
+import matplotlib.pyplot as plt
+import pandas as pd
+import seaborn as sns
+
+df = pd.DataFrame({
+    "Height": [150, 160, 170, 175, 180],
+    "Weight": [50, 60, 70, 75, 80],
+})
+
+sns.scatterplot(data=df, x="Height", y="Weight")
+
+plt.title("Height vs Weight")
+plt.show()
