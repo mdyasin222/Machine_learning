@@ -1,0 +1,16 @@
+import numpy as np
+
+from sklearn.impute import SimpleImputer
+from sklearn.model_selection import train_test_split
+age_impute=SimpleImputer(missing_values=np.nan,strategy='mean')
+age_impute = SimpleImputer(missing_values=np.nan, strategy='mean')
+X = df.drop(columns=['Survived'])
+y = df['Survived'] 
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+age_impute.fit(X_train[['Age']])
+X_train['Age'] = age_impute.transform(X_train[['Age']])
+X_test['Age'] = age_impute.transform(X_test[['Age']])
+X_train.isnull().sum()
