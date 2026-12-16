@@ -1,0 +1,5 @@
+cabin_imputer=SimpleImputer(missing_values=np.nan,strategy='constant',fill_value='missing',add_indicator=True)
+cabin_imputer.fit(X_train[['Cabin']])
+X_train[['cabin','cabin_missing_ind']]=cabin_imputer.transform(X_train[['Cabin']])
+X_test[['cabin','cabin_missing_ind']]=cabin_imputer.transform(X_test[['Cabin']])
+X_test.isnull().sum()
