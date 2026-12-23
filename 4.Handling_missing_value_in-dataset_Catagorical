@@ -1,0 +1,17 @@
+import numpy as np
+import pandas as pd
+import matplotlib as plt
+import seaborn as sns
+
+df=pd.read_csv('/content/titanic_data_updated.csv')
+
+from sklearn.impute import SimpleImputer
+
+
+cabin_IMPUTER=SimpleImputer(missing_values=np.nan,strategy='constant',fill_value='missing',add_indicator=True)
+cabin_IMPUTER.fit(x_train[['Cabin']])
+x_train[['Cabin','cabin_missing']]=cabin_IMPUTER.transform(x_train[['Cabin']])
+x_test[['Cabin','cabin_missing']]=cabin_IMPUTER.transform(x_test[['Cabin']])
+
+print(x_train.isnull().sum(),"\n","\n")
+print(x_test.isnull().sum())
