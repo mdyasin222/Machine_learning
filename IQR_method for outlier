@@ -1,0 +1,17 @@
+
+IQR_Q1_f=x_train['Fare'].quantile(0.25)
+IQR_Q3_f=x_train['Fare'].quantile(0.75)
+
+IQR_f=IQR_Q3_f-IQR_Q1_f
+
+print(IQR_f)
+
+Min_f=IQR_Q1_f-1.5*IQR_f
+mx_f=IQR_Q3_f+1.5*IQR_f
+
+print(Min_f)
+print(mx_f)
+
+
+outlier_f=x_train[(x_train['Fare']<Min_f)|(x_train['Fare']>mx_f)]
+print(len(outlier_f))
