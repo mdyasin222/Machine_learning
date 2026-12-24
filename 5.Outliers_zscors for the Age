@@ -1,0 +1,7 @@
+zscore_age_mean=x_train['Age'].mean()
+zscore_age_std=x_train['Age'].std()
+print(zscore_age_mean)
+x_train['zscore_age']=(x_train['Age']-zscore_age_mean)/zscore_age_std
+outlier_age=x_train[abs(x_train['zscore_age']>3)]
+print(len(outlier_age))
+print(outlier_age)
