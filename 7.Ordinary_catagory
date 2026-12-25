@@ -1,0 +1,5 @@
+from sklearn.preprocessing import OrdinayEncoder
+pclass_encoder=Ordinary_Encoder(catagories=[['third','second','first']])
+pclass_encoder.fit(x_train[['pclass']]
+x_train['encoded_pclass']=pclass_encoder.transform(x_train[['pclass']].revel()
+x_train
