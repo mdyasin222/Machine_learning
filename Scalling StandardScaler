@@ -1,0 +1,5 @@
+from sklearn.preprocessing import   StandardScaler
+age_ss=StandardScaler()
+age_ss.fit(x_train[['Age']]
+x_train['Age']=age_ss.transform(x_train[['Age']].ravel()
+x_train
