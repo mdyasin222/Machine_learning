@@ -1,0 +1,21 @@
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+X=np.array([1,3,4,6,7])
+y=np.array([15,35,45,65,75])
+
+sns.scatterplot(x=X, y=y)
+plt.title("Experience vs Salary")
+plt.show()
+
+def make_prediction(X,y,w,b):
+  m=X.shape[0]
+  pre_list=np.zeros((m,))
+  for i in range(m):
+    pre_list[i]=w*X[i]+b
+    return pre_list
+    
+prediction=make_prediction(X,y,2,9)
+sns.scatterplot(x=X,y=y)
+plt.plot(X,prediction)
+plt.show()
