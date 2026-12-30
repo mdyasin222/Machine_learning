@@ -1,0 +1,14 @@
+
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+df=pd.read_csv('/content/house_price_regression_dataset.csv')
+print(df)
+print(df.shape)
+print("\n","\n")
+print(df.head(10))
+print("\n","\n")
+
+print(df.sample(5))
