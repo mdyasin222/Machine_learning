@@ -1,0 +1,70 @@
+#Question 3
+X=df["Square_Footage"].to_numpy(dtype=float)
+y=df["House_Price"].to_numpy(dtype=float)
+X_train, X_test, y_train, y_test = train_test_split(
+ X, y, test_size=0.2, random_state=42
+)
+mu=np.mean(X_train)
+sigma=np.std(X_train)
+X_train_scaled=(X_train-mu)/sigma
+X_test_scaled=(X_test-mu)/sigma
+
+def make_prediction(X,w,b):
+  m=X.shape[0]
+  pred_list=np.zeros((m,))
+  for i in range(m):
+    pred_list[i]=w*X[i]+b
+  return pred_list
+
+def compute_cost(X,y,w,b):
+  m=X.shape[0]
+  cost=0.0
+  for i in range(m):
+    prediction=w*X[i]+b
+    error=prediction-y[i]
+    error_squared=error**2
+    cost=cost+error_squared
+
+
+
+  cost=cost/(2*m)
+  return cost
+
+
+
+def calculate_gradient(X,y,w,b):
+  m=X.shape[0]
+  dj_dw=0.0
+  dj_db=0.0
+  for i in range(m):
+    prediction= w *X[i]+b
+    error=prediction-y[i]
+    dj_dw=dj_dw+ (error*X[i])
+    dj_db=dj_db+error
+  return dj_dw/m,dj_db/m
+
+def gradient_descent(X,y,w_input,b_input,max_iter,alpha=0.01):
+  w=w_input
+  b=b_input
+  cost_memo=[]
+  iteration=[]
+  for i in range(max_iter):
+    dj_dw,dj_db=calculate_gradient(X,y,w,b)
+    w=w-alpha*dj_dw
+    b=b-alpha*dj_db
+    cost=compute_cost(X,y,w,b)
+    cost_memo.append(cost)
+    iteration.append(i)
+    
+  return w,b,cost_memo,iteration
+
+w_final,b_final,cost_memo,iter_list=gradient_descent(X_train_scaled,y_train,w_input=0,b_input=0,max_iter=10000,alpha=0.01)
+
+m=w_final/sigma
+c=b_final-w_final*mu/sigma
+
+
+print(f"Slop m:{m :0.4f},intercept:{c :0.4f}")
+
+
+
